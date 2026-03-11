@@ -1,49 +1,48 @@
-const express = require('express')
-const app = express()
+const path = require("path");
+const express = require('express');
+const { Pool } = require('pg');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
+const app = express();
 const port = process.env.PORT || 3000;
 
-const sqlite3 = require("sqlite3").verbose();
-const db = new sqlite3.Database(":memory:");
 
-const path = require("path");
+// const sqlite3 = require("sqlite3").verbose();
+// const db = new sqlite3.Database(":memory:");
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false } // required for Render
+});
 
-db.serialize(() => {
-  // Create a table
-  db.run(`CREATE TABLE IF NOT EXISTS locations
-  (id INTEGER PRIMARY KEY, name TEXT, lat REAL, lng REAL)`);
+// Create table and insert data
+async function initDb() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS locations
+    (id SERIAL PRIMARY KEY, name TEXT, lat REAL, lng REAL)
+  `);
 
-  // Insert data — the ? placeholders prevent SQL injection
-  db.run("INSERT INTO locations (name, lat, lng) VALUES (?, ?, ?)", [
-    "Helsinki",
-    60.1699,
-    24.9384,
-  ]);
+  await pool.query(
+    "INSERT INTO locations (name, lat, lng) VALUES ($1, $2, $3)",
+    ["Helsinki", 60.1699, 24.9384]
+  );
 
-  db.run("INSERT INTO locations (name, lat, lng) VALUES (?, ?, ?)", [
-    "Tampere",
-    61.4978,
-    23.7610,
-  ]);
+  await pool.query(
+    "INSERT INTO locations (name, lat, lng) VALUES ($1, $2, $3)",
+    ["Tampere", 61.4978, 23.7610]
+  );
 
   app.use(express.static(path.join(__dirname, "public")));
 
   app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
-  })
-})
+    console.log(`site up in http://localhost:${port}/`);
+  });
+}
 
+initDb();
 
-
-function getLocations() {
-  return new Promise((resolve, reject) => {
-    // Query all rows
-    db.all("SELECT * FROM locations", [], (err, rows) => {
-      if (err) {
-        return reject(err);
-      }
-      resolve(rows);
-    });
-  })
+// Query function
+async function getLocations() {
+  const result = await pool.query("SELECT * FROM locations");
+  return result.rows;
 }
 
 process.on("SIGINT", () => {
