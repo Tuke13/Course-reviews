@@ -20,6 +20,8 @@ async function initDb() {
     (id SERIAL PRIMARY KEY, name TEXT, lat REAL, lng REAL)
   `);
 
+  await pool.query(`DELETE FROM locations`);
+
   await pool.query(
     "INSERT INTO locations (name, lat, lng) VALUES ($1, $2, $3)",
     ["Helsinki", 60.1699, 24.9384]
