@@ -2,22 +2,28 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
-  const [locations, setLocations] = useState([]);
+  const [reviews, setReviews] = useState([]);
 
   useEffect(() => {
-    const fetchLocations = async () => {
-      const response = await fetch("/api/locations");
+    const fetchReviews = async () => {
+      const response = await fetch("/api/reviews");
       const data = await response.json();
-      setLocations(data);
-      console.log("tulee läpi");
+      setReviews(data);
     };
-    fetchLocations();
+    fetchReviews();
   }, []);
 
   return (
     <ul>
-      {locations.map((loc) => (
-        <li key={loc.id}>{loc.name} Lat = {loc.lat} Lng = {loc.lng}</li>
+      {reviews.map((view) => (
+        <li key={view.id}>
+        {view.name} 
+        Stars = {view.stars} 
+        Topic = {view.topic} 
+        Credits = {view.credit} 
+        Site = {view.site} 
+        Comment = {view.comment}
+        </li>
       ))}
     </ul>
     
