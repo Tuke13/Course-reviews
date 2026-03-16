@@ -17,12 +17,12 @@ function App() {
     <ul>
       {reviews.map((view) => (
         <li key={view.id}>
-        {view.name} 
-        Stars = {view.stars} 
-        Topic = {view.topic} 
-        Credits = {view.credit} 
-        Site = {view.site} 
-        Comment = {view.comment}
+          <div> {view.name} </div>
+          <div> Stars: {view.stars} </div>
+          <div> Topic: {view.topic} </div>
+          <div> Credits: {view.credit} </div>
+          <div> Site: {view.site} </div>
+          <div> Comment: {view.comment} </div>
         </li>
       ))}
     </ul>
