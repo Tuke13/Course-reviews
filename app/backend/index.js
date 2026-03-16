@@ -13,9 +13,6 @@ const pool = new Pool({
 
 // Create table and insert data
 async function initDb() {
-  await pool.query(`
-    DROP TABLE locations
-  `);
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS reviews
@@ -33,31 +30,16 @@ async function initDb() {
     ["C++ Programmin", 2, "Programming basics", 3, "Metropolia cross-study", "Pretty meh"]
   );
 
-  // await pool.query(`
-  //   CREATE TABLE IF NOT EXISTS locations
-  //   (id SERIAL PRIMARY KEY, name TEXT, lat REAL, lng REAL)
-  // `);
-
-  // await pool.query(`DELETE FROM locations`);
-
-  // await pool.query(
-  //   "INSERT INTO locations (name, lat, lng) VALUES ($1, $2, $3)",
-  //   ["Helsinki", 60.1699, 24.9384]
-  // );
-
-  // await pool.query(
-  //   "INSERT INTO locations (name, lat, lng) VALUES ($1, $2, $3)",
-  //   ["Tampere", 61.4978, 23.7610]
-  // );
-
-  app.use(express.static(path.join(__dirname, "public")));
-
-  app.listen(port, () => {
-    console.log(`site up in http://localhost:${port}/`);
-  });
+  
 }
 
-initDb();
+app.use(express.static(path.join(__dirname, "public")));
+
+app.listen(port, () => {
+  console.log(`site up in http://localhost:${port}/`);
+});
+
+// initDb();
 
 // Query function
 async function getReviews() {
