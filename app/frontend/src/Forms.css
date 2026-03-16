@@ -1,0 +1,18 @@
+/* #form {
+  display: flex;
+  justify-content: left;
+  width: 100%;
+  padding-left: 10%;
+}
+
+input[type="text"] {
+  width: 300px;
+}
+
+input[id="comment"] {
+  height: 150px;
+}
+
+label[id='mandatory'] {
+  color: red;
+} */
