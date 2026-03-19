@@ -15,8 +15,11 @@ const commands = {
     return result.rows;
   },
 
-  create: () => {
-
+  create: async (review) => {
+    await pool.query(
+      "INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)",
+      [review.name, review.stars, review.topic, review.credits, review.site, review.comment]
+    );
   }
 }
 
