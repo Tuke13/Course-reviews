@@ -4,11 +4,10 @@ div[id='main'] {
 }
 
 #App {
-  width: 50%;
+  
 }
 
 #form {
-  width: 50%;
   padding-left: 5%;
 }
 
@@ -20,11 +19,30 @@ input[id="comment"] {
   height: 150px;
 }
 
-label[class='mandatory'] {
+.mandatory {
   color: red;
 }
 
-label[class='starLabel'] {
+.starLabel {
   padding-left: 11px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* covers the whole screen */
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
 }
 

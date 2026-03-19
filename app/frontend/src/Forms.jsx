@@ -7,32 +7,84 @@ function Forms() {
   const [credits, setCredits] = useState("");
   const [site, setSite] = useState("");
   const [comment, setComment] = useState("");
+  const [review, setReview] = useState({});
+  const [problem, setProblem] = useState("");
 
   useEffect(() => {
+    
   }, []);
 
-  function handleSubmit() {
+  async function handleSubmit() {
+    if (cname && stars && topic && credits && site) {
+      setReview({
+        name: cname, stars: stars, topic: topic,
+        credits: (parseInt(credits)), site: site, comment: comment
+      });
+      if (validateReview()) {
+        try {
+          await fetch(`${import.meta.env.VITE_API_URL}/api/locations`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ latitude: lat, longitude: lng })
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
 
+    } else {
+      setProblem(`You need to answer all marked mandatory: *`)
+    }
+  }
+
+  function validateReview() {
+    if (review.name.length < 5) {
+      setProblem("Course name needs to be atleast 5 characters long");
+      setName("");
+    } else if (Number.isNaN(review.credits)) {
+      setProblem("Credits needs to be a number");
+      setCredits("");
+    } else if (review.credits < 1) {
+      setProblem("Credits needs to be over 0");
+      setCredits("");
+    } else if (review.site.length < 4) {
+      setProblem("Site name needs to be atleast 4 characters long");
+      setSite("");
+    } else {
+      return true;
+    }
+    return false;
   }
 
   return (
     <form>
       <h2>Leave a course review</h2>
 
-      <label htmlFor="cname">Course name:</label> <label class='mandatory'>*</label>
+      {problem && (
+        <div className="overlay" onClick={() => setProblem(null)}>
+          <div className='popup' onClick={(e) => e.stopPropagation()}>
+            <p>{problem}</p>
+            <button onClick={() => setProblem(null)}>Close</button>
+          </div>
+        </div>
+      )}
+
+      <label htmlFor="cname">Course name:</label> <label className='mandatory'>*</label>
       <br />
       <input type="text" id="cname" value={cname}
       onChange={(e) => setName(e.target.value)} />
       <br />
       
-      <label htmlFor="stars">Stars:</label> <label class='mandatory'>*</label>
+      <label htmlFor="stars">Stars:</label> <label className='mandatory'>*</label>
       <br />
       
-      <label htmlFor="star1" class="starLabel">1</label>
-      <label htmlFor="star2" class="starLabel">2</label>
-      <label htmlFor="star3" class="starLabel">3</label>
-      <label htmlFor="star4" class="starLabel">4</label>
-      <label htmlFor="star5" class="starLabel">5</label>
+      <label htmlFor="star1" className="starLabel">1</label>
+      <label htmlFor="star2" className="starLabel">2</label>
+      <label htmlFor="star3" className="starLabel">3</label>
+      <label htmlFor="star4" className="starLabel">4</label>
+      <label htmlFor="star5" className="starLabel">5</label>
       <br />
       <input type="radio" id="star1" name="stars" value="1"
         checked={stars === "1"} onChange={(e) => setStars(e.target.value)} />
@@ -46,7 +98,7 @@ function Forms() {
         checked={stars === "5"} onChange={(e) => setStars(e.target.value)} />
       <br />
 
-      <label htmlFor="topic">Topic:</label> <label class='mandatory'>*</label>
+      <label htmlFor="topic">Topic:</label> <label className='mandatory'>*</label>
       <br />
       <select value={topic} onChange={(e) => setTopic(e.target.value)}>
         <option value="">Select topic</option>
@@ -56,13 +108,13 @@ function Forms() {
       </select>
       <br />
 
-      <label htmlFor="credits">Credits:</label> <label class='mandatory'>*</label>
+      <label htmlFor="credits">Credits:</label> <label className='mandatory'>*</label>
       <br />
       <input type="text" id="credits" value={credits}
       onChange={(e) => setCredits(e.target.value)} />
       <br />
 
-      <label htmlFor="site">Site:</label> <label class='mandatory'>*</label>
+      <label htmlFor="site">Site:</label> <label className='mandatory'>*</label>
       <br />
       <input type="text" id="site" value={site}
       onChange={(e) => setSite(e.target.value)} />
