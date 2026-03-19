@@ -27,7 +27,7 @@ async function initDb() {
 
   await pool.query(
     "INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)",
-    ["C++ Programmin", 2, "Programming basics", 3, "Metropolia cross-study", "Pretty meh"]
+    ["C++ Programming", 2, "Programming basics", 3, "Metropolia cross-study", "Pretty meh"]
   );
 
   

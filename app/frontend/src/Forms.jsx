@@ -22,12 +22,12 @@ function Forms() {
       });
       if (validateReview()) {
         try {
-          await fetch(`${import.meta.env.VITE_API_URL}/api/locations`, {
+          await fetch(`${import.meta.env.VITE_API_URL}/api/reviews`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
             },
-            body: JSON.stringify({ latitude: lat, longitude: lng })
+            body: JSON.stringify(review)
           });
         } catch (err) {
           console.error(err);
