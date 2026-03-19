@@ -22,7 +22,7 @@ function Forms() {
       });
       if (validateReview()) {
         try {
-          await fetch(`${import.meta.env.VITE_API_URL}/api/reviews`, {
+          await fetch(`/api/reviews`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
@@ -40,16 +40,16 @@ function Forms() {
   }
 
   function validateReview() {
-    if (review.name.length < 5) {
+    if (cname.length < 5) {
       setProblem("Course name needs to be atleast 5 characters long");
       setName("");
-    } else if (Number.isNaN(review.credits)) {
+    } else if (Number.isNaN(credits)) {
       setProblem("Credits needs to be a number");
       setCredits("");
-    } else if (review.credits < 1) {
+    } else if (credits < 1) {
       setProblem("Credits needs to be over 0");
       setCredits("");
-    } else if (review.site.length < 4) {
+    } else if (site.length < 4) {
       setProblem("Site name needs to be atleast 4 characters long");
       setSite("");
     } else {
