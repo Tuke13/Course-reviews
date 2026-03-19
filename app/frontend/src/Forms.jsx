@@ -19,40 +19,34 @@ function Forms() {
     <form>
       <h2>Leave a course review</h2>
 
-      <label htmlFor="cname">Course name:</label> <label id='mandatory'>*</label>
+      <label htmlFor="cname">Course name:</label> <label class='mandatory'>*</label>
       <br />
       <input type="text" id="cname" value={cname}
       onChange={(e) => setName(e.target.value)} />
       <br />
       
-      <label htmlFor="stars">Stars:</label> <label id='mandatory'>*</label>
+      <label htmlFor="stars">Stars:</label> <label class='mandatory'>*</label>
+      <br />
+      
+      <label htmlFor="star1" class="starLabel">1</label>
+      <label htmlFor="star2" class="starLabel">2</label>
+      <label htmlFor="star3" class="starLabel">3</label>
+      <label htmlFor="star4" class="starLabel">4</label>
+      <label htmlFor="star5" class="starLabel">5</label>
       <br />
       <input type="radio" id="star1" name="stars" value="1"
-      checked={stars === "1"} onChange={(e) => setStars(e.target.value)} />
-      <label htmlFor="star1">1</label>
-      <br />
-
+        checked={stars === "1"} onChange={(e) => setStars(e.target.value)} />
       <input type="radio" id="star2" name="stars" value="2"
-      checked={stars === "2"} onChange={(e) => setStars(e.target.value)} />
-      <label htmlFor="star2">2</label>
-      <br />
-
+        checked={stars === "2"} onChange={(e) => setStars(e.target.value)} />
       <input type="radio" id="star3" name="stars" value="3"
-      checked={stars === "3"} onChange={(e) => setStars(e.target.value)} />
-      <label htmlFor="star3">3</label>
-      <br />
-
+        checked={stars === "3"} onChange={(e) => setStars(e.target.value)} />
       <input type="radio" id="star4" name="stars" value="4"
-      checked={stars === "4"} onChange={(e) => setStars(e.target.value)} />
-      <label htmlFor="star4">4</label>
-      <br />
-
+        checked={stars === "4"} onChange={(e) => setStars(e.target.value)} />
       <input type="radio" id="star5" name="stars" value="5"
-      checked={stars === "5"} onChange={(e) => setStars(e.target.value)} />
-      <label htmlFor="star5">5</label>
+        checked={stars === "5"} onChange={(e) => setStars(e.target.value)} />
       <br />
 
-      <label htmlFor="topic">Topic:</label> <label id='mandatory'>*</label>
+      <label htmlFor="topic">Topic:</label> <label class='mandatory'>*</label>
       <br />
       <select value={topic} onChange={(e) => setTopic(e.target.value)}>
         <option value="">Select topic</option>
@@ -62,13 +56,13 @@ function Forms() {
       </select>
       <br />
 
-      <label htmlFor="credits">Credits:</label> <label id='mandatory'>*</label>
+      <label htmlFor="credits">Credits:</label> <label class='mandatory'>*</label>
       <br />
       <input type="text" id="credits" value={credits}
       onChange={(e) => setCredits(e.target.value)} />
       <br />
 
-      <label htmlFor="site">Site:</label> <label id='mandatory'>*</label>
+      <label htmlFor="site">Site:</label> <label class='mandatory'>*</label>
       <br />
       <input type="text" id="site" value={site}
       onChange={(e) => setSite(e.target.value)} />
