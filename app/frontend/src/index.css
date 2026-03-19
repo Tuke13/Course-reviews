@@ -1,14 +1,32 @@
-div[id='main'] {
+.grid {
   display: flex;
-  width: 100%;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: flex-start;
 }
 
-#App {
-  
-}
-
-#form {
+form {
   padding-left: 5%;
+  flex: 1;
+}
+
+ul {
+  flex: 1;
+}
+
+.reviews-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.reviews-grid li {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  width: 200px;
 }
 
 input[type="text"] {

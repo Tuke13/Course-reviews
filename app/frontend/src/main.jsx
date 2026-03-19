@@ -4,9 +4,6 @@ import './index.css'
 import App from './App.jsx'
 import Forms from './Forms.jsx'
 
-createRoot(document.getElementById('form')).render(
-  <Forms />
-)
-createRoot(document.getElementById('reviews')).render(
+createRoot(document.getElementById('root')).render(
   <App />
 )

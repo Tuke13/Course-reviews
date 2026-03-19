@@ -1,34 +1,46 @@
 import { useState, useEffect } from 'react'
 
-function Forms() {
+function Forms({ fetchReviews }) {
   const [cname, setName] = useState("");
   const [stars, setStars] = useState("");
   const [topic, setTopic] = useState("");
   const [credits, setCredits] = useState("");
   const [site, setSite] = useState("");
   const [comment, setComment] = useState("");
-  const [review, setReview] = useState({});
   const [problem, setProblem] = useState("");
 
   useEffect(() => {
     
   }, []);
 
+  function emptyBoxes() {
+    setName("");
+    setStars("");
+    setTopic("");
+    setCredits("");
+    setSite("");
+    setComment("");
+  }
+
   async function handleSubmit() {
     if (cname && stars && topic && credits && site) {
-      setReview({
-        name: cname, stars: stars, topic: topic,
+      const review = {
+        name: cname, stars: (parseInt(stars)), topic: topic,
         credits: (parseInt(credits)), site: site, comment: comment
-      });
+      }
       if (validateReview()) {
         try {
-          await fetch(`/api/reviews`, {
+          const response = await fetch(`/api/reviews`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
             },
             body: JSON.stringify(review)
           });
+          if (response.ok) {
+            fetchReviews();
+            emptyBoxes();
+          }
         } catch (err) {
           console.error(err);
         }
