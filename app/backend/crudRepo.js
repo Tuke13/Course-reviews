@@ -1,6 +1,7 @@
 const path = require("path");
 const Joi = require('joi');
 const { Pool } = require('pg');
+const { error } = require("console");
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const pool = new Pool({
@@ -20,6 +21,13 @@ const commands = {
       "INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)",
       [review.name, review.stars, review.topic, review.credits, review.site, review.comment]
     );
+  },
+
+  deleteById: async (id) => {
+    const result = await pool.query('DELETE FROM reviews WHERE id = $1', [id]);
+    if (result.rowCount === 0) {
+      throw new Error("review not found");
+    }
   }
 }
 

@@ -34,4 +34,17 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.delete("/:myId", async (req, res) => {
+  try {
+    const id = Number(req.params.myId);
+    if (Number.isNaN(id)) return res.status(400).json({ error: "Invalid ID" });
+    else {
+      await db.deleteById(id);
+      res.status(204).json({ success: true });
+    }
+  } catch (err) {
+    res.status(404).json({ error: err.message });
+  }
+});
+
 module.exports = router;
