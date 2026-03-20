@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function Forms({ fetchReviews }) {
+function Forms({handleNewReview }) {
   const [cname, setName] = useState("");
   const [stars, setStars] = useState("");
   const [topic, setTopic] = useState("");
@@ -22,28 +22,15 @@ function Forms({ fetchReviews }) {
     setComment("");
   }
 
-  async function handleSubmit() {
+  function handleSubmit() {
     if (cname && stars && topic && credits && site) {
       const review = {
         name: cname, stars: (parseInt(stars)), topic: topic,
         credits: (parseInt(credits)), site: site, comment: comment
       }
       if (validateReview()) {
-        try {
-          const response = await fetch(`/api/reviews`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify(review)
-          });
-          if (response.ok) {
-            fetchReviews();
-            emptyBoxes();
-          }
-        } catch (err) {
-          console.error(err);
-        }
+        handleNewReview(review);
+        emptyBoxes();
       }
 
     } else {
