@@ -5,4 +5,5 @@ node_modules
 .DS_Store
 package-lock.json
 docker-info.txt
-app/.env
+.env.development
+.env.production
