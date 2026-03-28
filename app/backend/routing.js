@@ -21,6 +21,16 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.get('/:topic', async (req, res) => {
+  const { topic } = req.params;
+  try {
+    const result = await db.filter(topic);
+    res.json(result);
+  } catch (err) {
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+});
+
 router.post("/", async (req, res) => {
   try {
     const result = reviewSchema.validate(req.body);

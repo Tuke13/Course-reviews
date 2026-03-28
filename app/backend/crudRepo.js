@@ -28,6 +28,11 @@ const commands = {
     if (result.rowCount === 0) {
       throw new Error("review not found");
     }
+  },
+
+  filter: async (topic) => {
+    const result = await pool.query('SELECT * FROM reviews WHERE topic = $1', [topic]);
+    return result.rows;
   }
 }
 
