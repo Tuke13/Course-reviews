@@ -4,9 +4,15 @@ import Forms from './Forms'
 function App() {
   const [reviews, setReviews] = useState([]);
   const [pending, setPending] = useState([]);
+  const [topic, setTopic] = useState("");
 
   const fetchReviews = async () => {
-    const response = await fetch("/api/reviews");
+    let response;
+    if (topic) {
+      response = await fetch(`/api/reviews/${topic}`);
+    } else {
+      response = await fetch("/api/reviews");
+    }
     const data = await response.json();
     setReviews(data);
   };
@@ -61,11 +67,26 @@ function App() {
   useEffect(() => {
   }, [pending]);
 
+  useEffect(() => {
+  }, [topic]);
+
   return (
     <div className='grid'>
       <Forms handleNewReview={handleNewReview} />
 
-      <h3>Published reviews</h3>
+      <div>
+        <h3>Published reviews</h3>
+        <br />
+        <h4>Filter by Topic</h4>
+        <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+          <option value="">All</option>
+          <option value="Programming">Programming</option>
+          <option value="UI">UI</option>
+          <option value="Ai">AI</option>
+        </select>
+        <br />
+      </div>
+      
       <ul className="reviews-grid">
         {reviews.map((view) => (
           <li key={view.id}>
