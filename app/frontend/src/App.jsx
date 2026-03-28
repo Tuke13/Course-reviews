@@ -8,6 +8,7 @@ function App() {
 
   const fetchReviews = async () => {
     let response;
+    console.log(topic);
     if (topic) {
       response = await fetch(`/api/reviews/${topic}`);
     } else {
@@ -20,7 +21,6 @@ function App() {
   const handleNewReview = (review) => {
     const tmpPending = { ...review, id: Date.now() };
     setPending(prev => [...prev, {...tmpPending}]);
-    console.log(tmpPending);
   }
 
   const approve = async (review) => {
@@ -68,6 +68,7 @@ function App() {
   }, [pending]);
 
   useEffect(() => {
+    fetchReviews();
   }, [topic]);
 
   return (
