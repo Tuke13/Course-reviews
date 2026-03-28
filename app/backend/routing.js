@@ -23,7 +23,6 @@ router.get('/', async (req, res) => {
 
 router.get('/:topic', async (req, res) => {
   const { topic } = req.params;
-  console.log(topic);
   try {
     const result = await db.filter(topic);
     res.json(result);
