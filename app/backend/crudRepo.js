@@ -1,7 +1,6 @@
 const path = require("path");
 const Joi = require('joi');
 const { Pool } = require('pg');
-const { error } = require("console");
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const pool = new Pool({
@@ -12,13 +11,13 @@ const pool = new Pool({
 
 const commands = {
   findAll: async () => {
-    const result = await pool.query("SELECT * FROM reviews");
+    const result = await pool.query('SELECT * FROM reviews WHERE approved = TRUE');
     return result.rows;
   },
 
   create: async (review) => {
     await pool.query(
-      "INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)",
+      'INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)',
       [review.name, review.stars, review.topic, review.credits, review.site, review.comment]
     );
   },
@@ -31,8 +30,15 @@ const commands = {
   },
 
   filter: async (topic) => {
-    const result = await pool.query('SELECT * FROM reviews WHERE topic = $1', [topic]);
+    const result = await pool.query('SELECT * FROM reviews WHERE topic = $1 AND approved = TRUE', [topic]);
     return result.rows;
+  },
+
+  approve: async (id) => {
+    const result = await pool.query('UPDATE reviews SET approved = TRUE WHERE id = $1', [id]);
+    if (result.rowCount === 0) {
+      throw new Error("review not found");
+    }
   }
 }
 
@@ -49,13 +55,9 @@ async function initDb() {
     topic VARCHAR(255) NOT NULL,
     credit INTEGER NOT NULL,
     site VARCHAR(255) NOT NULL,
-    comment TEXT)
+    comment TEXT,
+    approved Boolean DEFAULT FALSE NOT NULL)
   `);
-
-  await pool.query(
-    "INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)",
-    ["C++ Programming", 2, "Programming basics", 3, "Metropolia cross-study", "Pretty meh"]
-  );
 }
 
 module.exports = commands;
