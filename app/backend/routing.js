@@ -21,6 +21,15 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.get('/pending', async (req, res) => {
+  try {
+    const result = await db.findAllPending();
+    res.json(result);
+  } catch (err) {
+    res.status(500).send({ error: "Internal Server Error" });
+  }
+});
+
 router.get('/:topic', async (req, res) => {
   const { topic } = req.params;
   try {

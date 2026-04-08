@@ -15,6 +15,11 @@ const commands = {
     return result.rows;
   },
 
+  findAllPending: async () => {
+    const result = await pool.query('SELECT * FROM reviews WHERE approved = FALSE');
+    return result.rows;
+  },
+
   create: async (review) => {
     await pool.query(
       'INSERT INTO reviews (name, stars, topic, credit, site, comment) VALUES ($1, $2, $3, $4, $5, $6)',
