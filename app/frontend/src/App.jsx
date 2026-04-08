@@ -44,6 +44,23 @@ function App() {
     setPending(prev => prev.filter(view => view.id !== review.id));
   }
 
+  const handleNewReview = async (review) => {
+    try {
+      const response = await fetch(`/api/reviews/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(review)
+      });
+      if (response.ok) {
+        fetchPendingReviews();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
   const deleteReview = async (id) => {
     try {
       const response = await fetch(`/api/reviews/${id}`, {
@@ -61,9 +78,6 @@ function App() {
     fetchReviews();
     fetchPendingReviews();
   }, []);
-
-  useEffect(() => {
-  }, [pending]);
 
   useEffect(() => {
     fetchReviews();
