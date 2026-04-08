@@ -2,6 +2,8 @@ const express = require("express");
 const Joi = require('joi');
 const db = require('./crudRepo');
 const router = express.Router();
+const path = require("path");
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const reviewSchema = Joi.object({
   name: Joi.string().min(5).required(),
@@ -76,6 +78,16 @@ router.delete("/:myId", async (req, res) => {
     }
   } catch (err) {
     res.status(404).json({ error: err.message });
+  }
+});
+
+router.post('/login', async (req, res) => {
+  const { username, password } = req.body;
+  if (username === process.env.ADMIN_USERNAME
+    && password === process.env.ADMIN_PASSWORD) {
+      res.json({ success: true });
+  } else {
+    res.status(401).json({ succes: false});
   }
 });
 

@@ -9,8 +9,6 @@ function App() {
 
   const usernameRef = useRef(null);
   const passwordRef = useRef(null);
-  const adminUsername = import.meta.env.VITE_USERNAME;
-  const adminPassword = import.meta.env.VITE_PASSWORD;
 
   const fetchReviews = async () => {
     let response;
@@ -80,12 +78,21 @@ function App() {
     }
   }
 
-  const signIn = (username, password) => {
+  const signIn = async (username, password) => {
     usernameRef.current.value = null;
     passwordRef.current.value = null;
-    if (username == adminUsername && password == adminPassword) {
+    const response = await fetch('/api/reviews/login', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json' 
+      },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await response.json();
+    if (data.success) {
       setAdminRight(true);
-      console.log("Toimii");
+    } else {
+      alert('Wrong username or password');
     }
   }
 
@@ -112,7 +119,7 @@ function App() {
           <br />
           <label htmlFor="Password">Password</label>
           <br />
-          <input type="text" id="Password" ref={passwordRef} />
+          <input type="password" id="Password" ref={passwordRef} />
           <br />
           <button onClick={() => signIn(usernameRef.current.value, passwordRef.current.value)}>Sign in</button>
         </div>
