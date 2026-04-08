@@ -1,10 +1,16 @@
-import { useState, useEffect } from 'react'
-import Forms from './Forms'
+import { useState, useEffect, useRef } from 'react';
+import Forms from './Forms';
 
 function App() {
   const [reviews, setReviews] = useState([]);
   const [pending, setPending] = useState([]);
   const [topic, setTopic] = useState("");
+  const [adminRight, setAdminRight] = useState(false);
+
+  const usernameRef = useRef(null);
+  const passwordRef = useRef(null);
+  const adminUsername = import.meta.env.VITE_USERNAME;
+  const adminPassword = import.meta.env.VITE_PASSWORD;
 
   const fetchReviews = async () => {
     let response;
@@ -32,16 +38,16 @@ function App() {
       if (response.ok) {
         fetchReviews();
         fetchPendingReviews();
-        setPending(prev => prev.filter(view => view.id !== review.id));
+        setPending(prev => prev.filter(view => view.id !== id));
       }
     } catch (err) {
       console.error(err);
     }
   }
 
-  const reject = (review) => {
-    deleteReview(review.id);
-    setPending(prev => prev.filter(view => view.id !== review.id));
+  const reject = (id) => {
+    deleteReview(id);
+    setPending(prev => prev.filter(view => view.id !== id));
   }
 
   const handleNewReview = async (review) => {
@@ -74,6 +80,19 @@ function App() {
     }
   }
 
+  const signIn = (username, password) => {
+    usernameRef.current.value = null;
+    passwordRef.current.value = null;
+    if (username == adminUsername && password == adminPassword) {
+      setAdminRight(true);
+      console.log("Toimii");
+    }
+  }
+
+  const signOut = () => {
+    setAdminRight(false);
+  }
+
   useEffect(() => {
     fetchReviews();
     fetchPendingReviews();
@@ -84,58 +103,83 @@ function App() {
   }, [topic]);
 
   return (
-    <div className='grid'>
-      <Forms handleNewReview={handleNewReview} />
-
-      <div>
-        <h3>Published reviews</h3>
-        <br />
-        <h4>Filter by Topic</h4>
-        <select value={topic} onChange={(e) => setTopic(e.target.value)}>
-          <option value="">All</option>
-          <option value="Programming">Programming</option>
-          <option value="UI">UI</option>
-          <option value="Ai">AI</option>
-        </select>
-        <br />
-      </div>
-      
-      <ul className="reviews-grid">
-        {reviews.map((view) => (
-          <li key={view.id}>
-            <div> {view.name} </div>
-            <div> Stars: {view.stars} </div>
-            <div> Topic: {view.topic} </div>
-            <div> Credits: {view.credit} </div>
-            <div> Site: {view.site} </div>
-            <div> Comment: {view.comment} </div>
-            <button onClick={() => {deleteReview(view.id)}}>Delete</button>
-          </li>
-        ))}
-      </ul>
-
-      <h3>Pending</h3>
-      {pending && (
-        <ul className="reviews-grid">
-        {pending.map((view) => {
-          return (
-          <li key={view.id}>
-            <div> {view.name} </div>
-            <div> Stars: {view.stars} </div>
-            <div> Topic: {view.topic} </div>
-            <div> Credits: {view.credit} </div>
-            <div> Site: {view.site} </div>
-            <div> Comment: {view.comment} </div>
-            <button onClick={() => approve(view.id)}>Accept</button>
-            <button onClick={() => reject(view.id)}>Reject</button>
-          </li>
-          );
-        }
-        )}
-      </ul>
+    <>
+      {!adminRight && (
+        <div>
+          <label htmlFor="UserName">Username</label>
+          <br />
+          <input type="text" id="UserName" ref={usernameRef} />
+          <br />
+          <label htmlFor="Password">Password</label>
+          <br />
+          <input type="text" id="Password" ref={passwordRef} />
+          <br />
+          <button onClick={() => signIn(usernameRef.current.value, passwordRef.current.value)}>Sign in</button>
+        </div>
       )}
-    </div>
+      {adminRight && (
+        <div>
+          <button onClick={() => signOut()}>Sign out</button>
+        </div>
+      )}
+
+      <div className='grid'>
+        <Forms handleNewReview={handleNewReview} />
+
+        <div>
+          <h3>Published reviews</h3>
+          <br />
+          <h4>Filter by Topic</h4>
+          <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+            <option value="">All</option>
+            <option value="Programming">Programming</option>
+            <option value="UI">UI</option>
+            <option value="Ai">AI</option>
+          </select>
+          <br />
+        </div>
+        
+        <ul className="reviews-grid">
+          {reviews.map((view) => (
+            <li key={view.id}>
+              <div> {view.name} </div>
+              <div> Stars: {view.stars} </div>
+              <div> Topic: {view.topic} </div>
+              <div> Credits: {view.credit} </div>
+              <div> Site: {view.site} </div>
+              <div> Comment: {view.comment} </div>
+              {adminRight && (
+                <button onClick={() => { deleteReview(view.id) }}>Delete</button>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {adminRight && (
+          <div>
+            <h3>Pending</h3>
+            <ul className="reviews-grid">
+              {pending.map((view) => {
+                return (
+                  <li key={view.id}>
+                    <div> {view.name} </div>
+                    <div> Stars: {view.stars} </div>
+                    <div> Topic: {view.topic} </div>
+                    <div> Credits: {view.credit} </div>
+                    <div> Site: {view.site} </div>
+                    <div> Comment: {view.comment} </div>
+                    <button onClick={() => approve(view.id)}>Accept</button>
+                    <button onClick={() => reject(view.id)}>Reject</button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+    </>
   );
+
 }
 
 export default App
