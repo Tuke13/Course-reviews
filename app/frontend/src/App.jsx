@@ -18,23 +18,20 @@ function App() {
     setReviews(data);
   };
 
-  const handleNewReview = (review) => {
-    const tmpPending = { ...review, id: Date.now() };
-    setPending(prev => [...prev, {...tmpPending}]);
-  }
+  const fetchPendingReviews = async () => {
+    const response = await fetch("/api/reviews/pending");
+    const data = await response.json();
+    setPending(data);
+  };
 
-  const approve = async (review) => {
-    const { id, ...reviewData } = review;
+  const approve = async (id) => {
     try {
-      const response = await fetch(`/api/reviews`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(reviewData)
+      const response = await fetch(`/api/reviews/${id}`, {
+        method: "PATCH"
       });
       if (response.ok) {
         fetchReviews();
+        fetchPendingReviews();
         setPending(prev => prev.filter(view => view.id !== review.id));
       }
     } catch (err) {
@@ -43,12 +40,12 @@ function App() {
   }
 
   const reject = (review) => {
+    deleteReview(review.id);
     setPending(prev => prev.filter(view => view.id !== review.id));
   }
 
-  const deleteReview = async (review) => {
+  const deleteReview = async (id) => {
     try {
-      const id = review.id;
       const response = await fetch(`/api/reviews/${id}`, {
         method: "DELETE"
       });
@@ -62,6 +59,7 @@ function App() {
 
   useEffect(() => {
     fetchReviews();
+    fetchPendingReviews();
   }, []);
 
   useEffect(() => {
@@ -97,7 +95,7 @@ function App() {
             <div> Credits: {view.credit} </div>
             <div> Site: {view.site} </div>
             <div> Comment: {view.comment} </div>
-            <button onClick={() => {deleteReview(view)}}>Delete</button>
+            <button onClick={() => {deleteReview(view.id)}}>Delete</button>
           </li>
         ))}
       </ul>
@@ -106,7 +104,6 @@ function App() {
       {pending && (
         <ul className="reviews-grid">
         {pending.map((view) => {
-          console.log(view);
           return (
           <li key={view.id}>
             <div> {view.name} </div>
@@ -115,8 +112,8 @@ function App() {
             <div> Credits: {view.credit} </div>
             <div> Site: {view.site} </div>
             <div> Comment: {view.comment} </div>
-            <button onClick={() => approve(view)}>Accept</button>
-            <button onClick={() => reject(view)}>Reject</button>
+            <button onClick={() => approve(view.id)}>Accept</button>
+            <button onClick={() => reject(view.id)}>Reject</button>
           </li>
           );
         }
