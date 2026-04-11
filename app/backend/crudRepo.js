@@ -51,7 +51,6 @@ const commands = {
 
 // Create table and insert data
 async function initDb() {
-
   await pool.query(`
     CREATE TABLE IF NOT EXISTS reviews
     (id SERIAL PRIMARY KEY, 
