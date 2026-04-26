@@ -194,26 +194,30 @@ function App() {
 
   return (
     <>
-      {!adminRight && (
-        <div>
-          <label htmlFor="UserName">Username</label>
-          <br />
-          <input type="text" id="UserName" ref={usernameRef} />
-          <br />
-          <label htmlFor="Password">Password</label>
-          <br />
-          <input type="password" id="Password" ref={passwordRef} />
-          <br />
-          <button onClick={() => signIn(usernameRef.current.value, passwordRef.current.value)}>Sign in</button>
-        </div>
-      )}
-      {adminRight && (
-        <div>
-          <button onClick={() => signOut()}>Sign out</button>
-        </div>
-      )}
-
       <div className='grid'>
+        <div className="left-column">
+          <div className="auth">
+            {!adminRight && (
+              <div>
+                <label htmlFor="UserName">Username</label>
+                <br />
+                <input type="text" id="UserName" ref={usernameRef} />
+                <br />
+                <label htmlFor="Password">Password</label>
+                <br />
+                <input type="password" id="Password" ref={passwordRef} />
+                <br />
+                <button onClick={() => signIn(usernameRef.current.value, passwordRef.current.value)}>Sign in</button>
+              </div>
+            )}
+            {adminRight && (
+              <div>
+                <button onClick={() => signOut()}>Sign out</button>
+              </div>
+            )}
+          </div>
+        </div>
+      
         <Forms handleNewReview={handleNewReview} />
 
         <div>
@@ -227,39 +231,45 @@ function App() {
             <option value="Ai">AI</option>
           </select>
           <br />
-        </div>
         
-        <ul className="reviews-grid">
-          {reviews.map((view) => (
-            <li key={view.id}>
-              <div> {view.name} </div>
-              <div> Stars: {view.stars} </div>
-              <div> Topic: {view.topic} </div>
-              <div> Credits: {view.credit} </div>
-              <div> Site: {view.site} </div>
-              <div> Comment: {view.comment} </div>
-              {adminRight && (
-                <button onClick={() => { deleteReview(view.id) }}>Delete</button>
-              )}
-            </li>
-          ))}
-        </ul>
+        
+          <ul className="reviews-grid">
+            {reviews.map((view) => (
+              <li key={view.id}>
+                <div> {view.name} </div>
+                <div> Stars: {view.stars} </div>
+                <div> Topic: {view.topic} </div>
+                <div> Credits: {view.credit} </div>
+                <div> Site: {view.site} </div>
+                <div> Comment: {view.comment} </div>
+                {adminRight && (
+                  <button onClick={() => { deleteReview(view.id) }}>Delete</button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {adminRight && (
           <div>
             <h3>Pending</h3>
+            <br />
             <ul className="reviews-grid">
               {pending.map((view) => {
                 return (
-                  <li key={view.id}>
-                    <div> {view.name} </div>
-                    <div> Stars: {view.stars} </div>
-                    <div> Topic: {view.topic} </div>
-                    <div> Credits: {view.credit} </div>
-                    <div> Site: {view.site} </div>
-                    <div> Comment: {view.comment} </div>
+                  <li key={view.id} className="pending-item">
+                    <div className="pending-info">
+                      <div> {view.name} </div>
+                      <div> Stars: {view.stars} </div>
+                      <div> Topic: {view.topic} </div>
+                      <div> Credits: {view.credit} </div>
+                      <div> Site: {view.site} </div>
+                      <div> Comment: {view.comment} </div>
+                    </div>
+                    <div className="pending-actions">
                     <button onClick={() => approve(view.id)}>Accept</button>
                     <button onClick={() => reject(view.id)}>Reject</button>
+                    </div>
                   </li>
                 );
               })}
