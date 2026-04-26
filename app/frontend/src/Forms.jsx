@@ -1,18 +1,44 @@
-import { useState, useEffect } from 'react'
+/**
+ * @fileoverview Review submission form component.
+ * Handles user input, validation, and submission of new course reviews.
+ * @module Forms
+ */
 
+import { useState } from 'react'
+
+/**
+ * Review submission form component.
+ * Validates input and calls handleNewReview on successful submission.
+ * @param {function(Review): void} handleNewReview - Callback to submit a new review
+ * @returns {JSX.Element}
+ */
 function Forms({handleNewReview }) {
+  /** @type {[string, Function]} Course name */
   const [cname, setName] = useState("");
+
+  /** @type {[string, Function]} Course rating as a string */
   const [stars, setStars] = useState("");
+
+  /** @type {[string, Function]} Selected topic */
   const [topic, setTopic] = useState("");
+
+  /** @type {[string, Function]} Credits value as a string */
   const [credits, setCredits] = useState("");
+
+  /** @type {[string, Function]} Site name where course can be found */
   const [site, setSite] = useState("");
+
+  /** @type {[string, Function]} Optional comment */
   const [comment, setComment] = useState("");
+
+  /** @type {[string, Function]} Validation error message to display in the popup */
   const [problem, setProblem] = useState("");
 
-  useEffect(() => {
-    
-  }, []);
 
+  /**
+   * Clears all form fields back to their initial empty state.
+   * @returns {void}
+   */
   function emptyBoxes() {
     setName("");
     setStars("");
@@ -22,6 +48,11 @@ function Forms({handleNewReview }) {
     setComment("");
   }
 
+  /**
+   * Validates form fields and submits the review if valid.
+   * Shows an error popup if required fields are missing or invalid.
+   * @returns {void}
+   */
   function handleSubmit() {
     if (cname && stars && topic && credits && site) {
       const review = {
@@ -32,12 +63,16 @@ function Forms({handleNewReview }) {
         handleNewReview(review);
         emptyBoxes();
       }
-
     } else {
       setProblem(`You need to answer all marked mandatory: *`)
     }
   }
 
+  /**
+   * Validates the review fields.
+   * Sets an error message and clears the offending field on failure.
+   * @returns {boolean} True if all fields are valid, false otherwise
+   */
   function validateReview() {
     if (cname.length < 5) {
       setProblem("Course name needs to be atleast 5 characters long");
