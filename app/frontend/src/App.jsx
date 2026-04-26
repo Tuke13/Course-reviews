@@ -1,15 +1,54 @@
+/**
+ * @fileoverview Root application component.
+ * Manages reviews, admin authentication, and topic filtering.
+ * @module App
+ */
+
 import { useState, useEffect, useRef } from 'react';
 import Forms from './Forms';
 
+/**
+ * @typedef {Object} Review
+ * @property {number} id - Review ID
+ * @property {string} name - Course name
+ * @property {number} stars - Course rating
+ * @property {string} topic - Course topic
+ * @property {number} credit - Course credits
+ * @property {string} site - Where course can be found
+ * @property {string} [comment] - Optional comment
+ * @property {boolean} approved - Approval status
+ */
+
+/**
+ * Root application component.
+ * Handles fetching, creating, approving, and deleting reviews,
+ * as well as admin login/logout and topic filtering.
+ * @returns {JSX.Element}
+ */
 function App() {
+  /** @type {[Review[], Function]} Approved reviews */
   const [reviews, setReviews] = useState([]);
+
+  /** @type {[Review[], Function]} Reviews pending approval */
   const [pending, setPending] = useState([]);
+
+  /** @type {[string, Function]} Currently selected topic filter */
   const [topic, setTopic] = useState("");
+
+  /** @type {[boolean, Function]} Whether the user has admin rights */
   const [adminRight, setAdminRight] = useState(false);
 
+  /** @type {import('react').RefObject<HTMLInputElement>} Ref for the username input */
   const usernameRef = useRef(null);
+
+  /** @type {import('react').RefObject<HTMLInputElement>} Ref for the password input */
   const passwordRef = useRef(null);
 
+  /**
+  * Fetches approved reviews, optionally filtered by topic.
+  * @async
+  * @returns {Promise<void>}
+  */
   const fetchReviews = async () => {
     let response;
     console.log(topic);
@@ -22,12 +61,23 @@ function App() {
     setReviews(data);
   };
 
+  /**
+   * Fetches all reviews pending approval.
+   * @async
+   * @returns {Promise<void>}
+   */
   const fetchPendingReviews = async () => {
     const response = await fetch("/api/reviews/pending");
     const data = await response.json();
     setPending(data);
   };
 
+  /**
+   * Approves a pending review by its ID and refreshes both lists approved and pending.
+   * @async
+   * @param {number} id - The ID of the review to approve
+   * @returns {Promise<void>}
+   */
   const approve = async (id) => {
     try {
       const response = await fetch(`/api/reviews/${id}`, {
@@ -36,18 +86,27 @@ function App() {
       if (response.ok) {
         fetchReviews();
         fetchPendingReviews();
-        setPending(prev => prev.filter(view => view.id !== id));
       }
     } catch (err) {
       console.error(err);
     }
   }
 
+  /**
+   * Rejects a pending review by deleting it.
+   * @param {number} id - The ID of the review to reject
+   * @returns {void}
+   */
   const reject = (id) => {
     deleteReview(id);
-    setPending(prev => prev.filter(view => view.id !== id));
   }
 
+  /**
+   * Submits a new review to the API and refreshes the pending list.
+   * @async
+   * @param {Review} review - The review data to submit
+   * @returns {Promise<void>}
+   */
   const handleNewReview = async (review) => {
     try {
       const response = await fetch(`/api/reviews/`, {
@@ -65,6 +124,12 @@ function App() {
     }
   }
 
+  /**
+   * Deletes a review by its ID and refreshes both lists, approved and pending.
+   * @async
+   * @param {number} id - The ID of the review to delete
+   * @returns {Promise<void>}
+   */
   const deleteReview = async (id) => {
     try {
       const response = await fetch(`/api/reviews/${id}`, {
@@ -72,12 +137,21 @@ function App() {
       });
       if (response.ok) {
         fetchReviews();
+        fetchPendingReviews();
       }
     } catch (err) {
       console.error(err);
     }
   }
 
+  /**
+   * Authenticates the user with the given credentials.
+   * Clears the input fields after submission.
+   * @async
+   * @param {string} username - Given username
+   * @param {string} password - Given password
+   * @returns {Promise<void>}
+   */
   const signIn = async (username, password) => {
     usernameRef.current.value = null;
     passwordRef.current.value = null;
@@ -96,15 +170,25 @@ function App() {
     }
   }
 
+  /**
+   * Revokes admin rights for the current session.
+   * @returns {void}
+   */
   const signOut = () => {
     setAdminRight(false);
   }
 
+  /**
+   * Fetch reviews and pending reviews on mount
+   */
   useEffect(() => {
     fetchReviews();
     fetchPendingReviews();
   }, []);
 
+  /**
+   * Re-fetch reviews when the topic filter changes
+   */
   useEffect(() => {
     fetchReviews();
   }, [topic]);
