@@ -5,7 +5,6 @@
  */
 
 const path = require("path");
-const Joi = require('joi');
 const { Pool } = require('pg');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
