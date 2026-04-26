@@ -20,10 +20,10 @@ I made this to raise my grade and also learn more about fullstack programming
 
 ## Screenshots
 
-[Start screen](screenshots/startScreen.png)
+![Start screen](screenshots/startScreen.png)
 This is what site looks when you load it
 
-[Admin screen](screenshots/adminScreen.png)
+![Admin screen](screenshots/adminScreen.png)
 This is what site looks like when you log in as admin
 
 ---
