@@ -14,7 +14,7 @@ I made this to raise my grade and also learn more about fullstack programming
 
 🔗 [View the live project here](https://course-reviews-a9y9.onrender.com/)
 
-📽️ [Watch the screencast]()
+📽️ [Watch the screencast](https://youtu.be/LWYRnwPRtRQ)
 
 ---
 
