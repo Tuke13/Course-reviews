@@ -51,7 +51,6 @@ function App() {
   */
   const fetchReviews = async () => {
     let response;
-    console.log(topic);
     if (topic) {
       response = await fetch(`/api/reviews/${topic}`);
     } else {
