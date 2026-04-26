@@ -80,7 +80,7 @@ function Forms({handleNewReview }) {
     } else if (Number.isNaN(credits)) {
       setProblem("Credits needs to be a number");
       setCredits("");
-    } else if (credits < 1 && credits >= 30) {
+    } else if (credits < 1 || credits > 30) {
       setProblem("Credits needs to be over 0 and max 30");
       setCredits("");
     } else if (site.length < 4) {
