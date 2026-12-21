@@ -6,15 +6,13 @@ This project is demo version of my idea to help students to find good optinal co
 
 ## Motivation
 
-I made this to raise my grade and also learn more about fullstack programming
+I made this to raise my grade and also learn more about fullstack programming.
 
 ---
 
 ## Live Demo
 
-🔗 [View the live project here](https://course-reviews-a9y9.onrender.com/)
-
-📽️ [Watch the screencast](https://youtu.be/LWYRnwPRtRQ)
+Live demo is not available anymore because it used render.com free database that works only for a month.
 
 ---
 
